@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeNest — Connect. Create. Belong.</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand" onclick="showFeed()">✦ Vibe<span>Nest</span></div>
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="Search posts or people..." />
+    </div>
+    <nav class="nav">
+      <button class="nav-btn" onclick="showFeed()">Feed</button>
+      <button class="nav-btn" onclick="showPeople()">People</button>
+      <button class="nav-btn" onclick="showSaved()">Saved</button>
+      <button class="nav-btn" onclick="showChat()">💬 Chat</button>
+      <button class="nav-btn bell-btn" onclick="showNotifications()">🔔<span id="notifBadge" class="notif-badge hidden">0</span></button>
+      <button class="nav-btn" onclick="toggleDarkMode()" id="darkBtn">🌙</button>
+      <button class="nav-btn" id="profileBtn" onclick="showMyProfile()">Profile</button>
+      <button class="auth-btn" id="authBtn" onclick="openAuth()">Login</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar-column">
+    <div class="sidebar card" id="sidebar">
+      <div class="avatar big" id="sidebarAvatar">😎</div>
+      <h2 id="sidebarName">Welcome!</h2>
+      <p class="muted" id="sidebarUsername">Login to post, like and follow</p>
+      <p id="sidebarBio"></p>
+      <div class="stats">
+        <div><strong id="statPosts">0</strong><span>Posts</span></div>
+        <div><strong id="statFollowers">0</strong><span>Followers</span></div>
+        <div><strong id="statFollowing">0</strong><span>Following</span></div>
+      </div>
+      <button class="primary-btn full hidden" id="editProfileBtn" onclick="toggleEditProfile()">Edit Profile</button>
+      <form id="editProfileForm" class="hidden">
+        <input id="editName" type="text" placeholder="Name" />
+        <input id="editAvatar" type="text" placeholder="Avatar emoji" maxlength="4" />
+        <textarea id="editBio" rows="3" placeholder="Bio"></textarea>
+        <button class="primary-btn full" type="submit">Save Profile</button>
+      </form>
+    </div>
+    <div class="card trending-card">
+      <h3>🔥 Trending</h3>
+      <div id="trendingList"><p class="muted">Loading...</p></div>
+    </div>
+    <div class="card analytics-card">
+      <h3>📊 My Analytics</h3>
+      <div id="analyticsBox"><p class="muted">Login to see your reach.</p></div>
+    </div>
+    </aside>
+
+    <section class="content">
+      <div id="feedView">
+        <div class="hero card">
+          <p class="eyebrow">VIBENEST COMMUNITY SPACE</p>
+          <h1>Connect. Create. Belong. ✦</h1>
+          <p>Share your perspective, discover your people and keep the conversation moving.</p>
+        </div>
+
+        <div class="card stories-card">
+          <div class="stories-head">
+            <h3>Stories</h3>
+            <button class="secondary-btn" onclick="addStory()">+ Add Story</button>
+          </div>
+          <div id="storiesRow" class="stories-row"></div>
+        </div>
+
+        <form id="postForm" class="card composer">
+          <textarea id="postContent" rows="3" maxlength="500" placeholder="What's happening, Mohamed? Use #hashtags!"></textarea>
+          <div class="composer-options">
+            <input id="postImageUrl" type="url" placeholder="Image URL (optional)" />
+            <select id="postMood">
+              <option value="">Mood</option>
+              <option value="🔥 Mass">🔥 Mass</option>
+              <option value="😎 Cool">😎 Cool</option>
+              <option value="🚀 Hustle">🚀 Hustle</option>
+              <option value="❤️ Happy">❤️ Happy</option>
+              <option value="💻 Coding">💻 Coding</option>
+            </select>
+          </div>
+          <div class="composer-options">
+            <input id="pollQuestion" type="text" placeholder="Poll question (optional)" />
+            <input id="pollOptions" type="text" placeholder="Poll options, comma separated" />
+          </div>
+          <div class="composer-foot">
+            <span class="muted" id="charCount">0 / 500</span>
+            <button class="primary-btn" type="submit">Post</button>
+          </div>
+        </form>
+
+        <h2 class="section-title">Feed</h2>
+        <div id="postsList"></div>
+      </div>
+
+      <div id="peopleView" class="hidden">
+        <h2 class="section-title">People to Follow</h2>
+        <div id="peopleList" class="people-grid"></div>
+      </div>
+
+      <div id="savedView" class="hidden">
+        <h2 class="section-title">Saved Posts 🔖</h2>
+        <div id="savedList"></div>
+      </div>
+
+      <div id="notificationsView" class="hidden">
+        <h2 class="section-title">Notifications 🔔</h2>
+        <div id="notificationsList"></div>
+      </div>
+
+      <div id="chatView" class="hidden">
+        <h2 class="section-title">Chat 💬</h2>
+        <div class="chat-layout">
+          <div id="conversationList" class="card"></div>
+          <div class="card chat-box">
+            <h3 id="chatTitle">Select a person</h3>
+            <div id="chatMessages" class="chat-messages"></div>
+            <form id="chatForm" class="comment-form">
+              <input id="chatInput" type="text" placeholder="Type a message..." />
+              <button class="primary-btn" type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div id="profileView" class="hidden">
+        <button class="back-btn" onclick="showFeed()">← Back to feed</button>
+        <div id="profileHeader"></div>
+        <h2 class="section-title">Posts</h2>
+        <div id="profilePosts"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close-btn modal-close" onclick="closeAuth()">✕</button>
+      <h2 id="authTitle">Login</h2>
+      <p class="muted demo-note">Demo login: mohamed@demo.com / demo123</p>
+      <form id="authForm">
+        <input id="nameInput" type="text" placeholder="Your name" class="hidden" />
+        <input id="usernameInput" type="text" placeholder="Username" class="hidden" />
+        <input id="emailInput" type="email" placeholder="Email" required />
+        <input id="passwordInput" type="password" placeholder="Password" required />
+        <button class="primary-btn full" type="submit" id="authSubmit">Login</button>
+      </form>
+      <p class="auth-switch">
+        <span id="authSwitchText">New user?</span>
+        <button class="link-btn" onclick="toggleAuthMode()" id="authSwitchBtn">Create account</button>
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <footer>VibeNest — a focused space for real conversations and shared momentum.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
