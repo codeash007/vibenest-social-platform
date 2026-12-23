@@ -48,7 +48,7 @@ function postHtml(post) {
   return `
     <article class="post-card">
       <div class="post-head">
-        <div class="avatar">${post.author.avatar}</div>
+        <div class="avatar">${escapeHtml(post.author.avatar)}</div>
         <div class="author" onclick="showProfile(${post.author.id})">
           <h3>${escapeHtml(post.author.name)} ${post.author.verified ? '<span class="verified">✓</span>' : ''}</h3>
           <p class="muted">@${escapeHtml(post.author.username)}</p>
@@ -94,7 +94,7 @@ function postHtml(post) {
       <div class="comments">
         ${post.comments.map((comment) => `
           <div class="comment">
-            <div class="avatar">${comment.avatar}</div>
+            <div class="avatar">${escapeHtml(comment.avatar)}</div>
             <div>
               <strong>${escapeHtml(comment.name)}</strong>
               <p>${escapeHtml(comment.content)}</p>
@@ -139,7 +139,7 @@ async function loadStories() {
   document.getElementById('storiesRow').innerHTML = data.stories.length
     ? data.stories.map((story) => `
         <div class="story" onclick="showToast('${escapeHtml(story.text).replace(/'/g, '')}')">
-          <div class="story-ring">${story.emoji}</div>
+          <div class="story-ring">${escapeHtml(story.emoji)}</div>
           <p>${escapeHtml(story.name.split(' ')[0])}</p>
           <span>@${escapeHtml(story.username)}</span>
         </div>`).join('')
@@ -199,7 +199,7 @@ async function showNotifications() {
   document.getElementById('notificationsList').innerHTML = data.notifications.length
     ? data.notifications.map((item) => `
         <div class="notification-item ${item.is_read ? '' : 'unread'}">
-          <div class="avatar">${item.actor_avatar}</div>
+          <div class="avatar">${escapeHtml(item.actor_avatar)}</div>
           <div>
             <p>${escapeHtml(item.message)}</p>
             <p class="muted">${escapeHtml(item.created_at)}</p>
@@ -262,7 +262,7 @@ async function showPeople() {
   const data = await response.json();
   document.getElementById('peopleList').innerHTML = data.users.map((person) => `
     <article class="card person-card">
-      <div class="avatar big">${person.avatar}</div>
+      <div class="avatar big">${escapeHtml(person.avatar)}</div>
       <h3>${escapeHtml(person.name)} ${person.verified ? '<span class="verified">✓</span>' : ''}</h3>
       <p class="muted">@${escapeHtml(person.username)}</p>
       <p>${escapeHtml(person.bio || '')}</p>
@@ -289,7 +289,7 @@ async function showProfile(userId) {
 
   document.getElementById('profileHeader').innerHTML = `
     <div class="card profile-header">
-      <div class="avatar big">${profile.avatar}</div>
+      <div class="avatar big">${escapeHtml(profile.avatar)}</div>
       <h2>${escapeHtml(profile.name)} ${profile.verified ? '<span class="verified">✓</span>' : ''}</h2>
       <p class="muted">@${escapeHtml(profile.username)}</p>
       <p>${escapeHtml(profile.bio || '')}</p>
@@ -565,7 +565,7 @@ async function showChat(userId = null) {
   const data = await response.json();
   document.getElementById('conversationList').innerHTML = data.conversations.map((item) => `
     <div class="conversation-item" onclick="openChat(${item.user.id})">
-      <div class="avatar">${item.user.avatar}</div>
+      <div class="avatar">${escapeHtml(item.user.avatar)}</div>
       <div>
         <strong>${escapeHtml(item.user.name)} ${item.user.verified ? '<span class="verified">✓</span>' : ''}</strong>
         <p class="muted">${escapeHtml(item.lastMessage || 'Say hi 👋')}</p>
