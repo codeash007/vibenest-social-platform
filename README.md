@@ -4,6 +4,10 @@
 
 VibeNest is a polished full-stack social platform for sharing posts, discovering people, keeping up with stories and building direct conversations. It keeps the original project’s rich interaction set while giving the product a distinct brand and a cleaner backend foundation.
 
+## Live demo
+
+[Open VibeNest on Render](https://vibenest-social-platform.onrender.com)
+
 ![VibeNest dashboard](docs/vibenest-dashboard.png)
 
 ## What is included
